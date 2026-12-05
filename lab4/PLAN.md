@@ -14,8 +14,8 @@
 | 部分 | 工具 / 路线 | 说明 |
 |---|---|---|
 | 静态分析工具 1 | **SpotBugs + FindSecBugs** | 通过 Maven 插件扫描编译后字节码，覆盖空指针、资源泄漏、安全隐患等 |
-| 大语言模型工具 2 | **LLM 结构化代码审计** | 设计针对 Spring Boot + JdbcTemplate + 并发/权限/导出的 Prompt，独立审计源码并保存原始输入输出 |
-| 静态分析工具 3（替代形式化） | **PMD** | 因本项目为 Java 21 + Spring Boot Web + MySQL，JBMC 不适用；按指导书规定另选源码 AST/数据流静态分析工具 PMD，与 SpotBugs 互补 |
+| 大语言模型工具 2 | **LLM 独立盲审（Gemini）** | 设计针对 Spring Boot + JdbcTemplate + 并发/权限/导出的 Prompt，在独立只读上下文下审计全部 8 个模块与植入版本 |
+| 形式化工具 3 | **Z3 4.13.4 SMT 求解器** | 因 JBMC 不支持 Java 21 + Spring 字节码，采用 Z3 对分页 32 位算术、星期数组下标与名额防超卖不变量做形式化建模与数学反例求解（同时保留 **PMD 7.7.0** 作为补充静态分析对照） |
 | 单元测试与覆盖率 | **JUnit 5 + JaCoCo** | 针对核心子功能编写独立单元测试并输出行覆盖率与分支覆盖率 |
 | 集成测试 | **JUnit 5 + Spring Boot Test + MySQL 8.4** | 1 组 6 模块集成测试（`identity`、`activity`、`registration`、`attendance`、`statistics`、`audit`） |
 | 模糊测试 | **WSL2 (`Ubuntu-22.04-D`) + AFL++** | 按指导书推荐在 C 语言小型目标上执行覆盖率引导模糊测试并复现崩溃 |
@@ -27,7 +27,7 @@
 lab4/
 ├── PLAN.md                  # 本文件：实验四规范与工具选型
 ├── TASKS.md                 # 任务拆解与进度看板
-├── analyze/                 # 对应提交包中的 analyze/
+├── analyze/                 # 对应提交包中的 analyze/（核心三目录：SpotBugs、LLM、Z3）
 │   ├── SpotBugs/
 │   │   ├── true_positive.json
 │   │   ├── false_positive.json
@@ -37,11 +37,14 @@ lab4/
 │   │   ├── false_positive.json
 │   │   ├── prompt.md        # 完整 Prompt 设计
 │   │   └── raw/             # 原始审计记录
-│   ├── PMD/
+│   ├── Z3/
 │   │   ├── true_positive.json
 │   │   ├── false_positive.json
-│   │   └── raw/             # 原始扫描输出与植入实验原始输出
-│   ├── injected-defects.md  # 主动植入缺陷清单与三工具检出对比表
+│   │   ├── verify_model.py  # Z3 形式化建模与求解脚本
+│   │   ├── review.md        # 形式化性质与反例说明
+│   │   └── raw/             # baseline.json 与 injected.json
+│   ├── PMD/                 # 补充静态分析对照记录（不占三工具名额，供扩展参考）
+│   ├── injected-defects.md  # 主动植入缺陷清单与各工具检出对比表
 │   └── comparison.md        # 工具能力对比与误报原因分析素材
 ├── test/                    # 对应提交包中的 test/
 │   ├── unit/                # 单元测试说明与 JaCoCo 覆盖率摘录
