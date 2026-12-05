@@ -1,0 +1,47 @@
+{
+  "1": {
+    "CWE": "CWE-840",
+    "name": "TerminalStatusReapplyReturns200",
+    "File": "code/src/main/java/edu/nju/workshop/registration/RegistrationService.java",
+    "Line": "62",
+    "At": "if (existing != null) { return result(\"已有申请：\" + existing.status().getLabel(), existing, session); }",
+    "source": "original",
+    "reason": "误报：LLM 误认为对 CHECKED_IN/ABSENT/WAITLIST_EXPIRED 再次提交返回 HTTP 200 是业务缺陷。实际查阅项目契约测试 RegistrationHttpTest.terminalEffectiveRecordsStillPreventAnotherApplication 可知，系统刻意设计为幂等返回已有记录并置 canApply=false，既不新增记录也阻止重复申请。"
+  },
+  "2": {
+    "CWE": "CWE-798",
+    "name": "HardcodedDemoCredentialsInMainResources",
+    "File": "code/src/main/resources/db/V002__demo.sql",
+    "Line": "1",
+    "At": "-- 虚构演示数据。密码均为 Demo-2026，库中只保存 BCrypt 哈希。",
+    "source": "original",
+    "reason": "误报：V002__demo.sql 是项目规格（PROJECT.md D-003）明确要求的虚构演示数据集，仅存 BCrypt 哈希且应用启动不会自动执行迁移脚本，需人工按 README 手动 SOURCE 导入，不属于硬编码生产凭据漏洞。"
+  },
+  "3": {
+    "CWE": "CWE-840",
+    "name": "MissingEarliestCheckInTimeWindow",
+    "File": "code/src/main/java/edu/nju/workshop/attendance/AttendanceService.java",
+    "Line": "73",
+    "At": "if (!now.isBefore(session.end())) {",
+    "source": "original",
+    "reason": "误报：项目需求 REQ-013 仅要求已发布且未结束场次的“报名成功”记录可办理签到（允许活动开始前现场提前签到），并未限制最早签到时刻，属于 LLM 自行追加未定义业务规则引发的误报。"
+  },
+  "4": {
+    "CWE": "CWE-614",
+    "name": "MissingSecureCookieFlagByDefault",
+    "File": "code/src/main/resources/application.yml",
+    "Line": "19",
+    "At": "cookie:\n        http-only: true\n        same-site: lax",
+    "source": "original",
+    "reason": "误报（部署上下文不匹配）：本项目按实验规格定位为本地 HTTP (http://localhost:8080) 运行与演示，若在默认 application.yml 中强制开启 cookie.secure=true，将导致本地浏览器登录会话完全失效。"
+  },
+  "5": {
+    "CWE": "CWE-200",
+    "name": "SessionNotFoundVsUnpublishedMessageOracle",
+    "File": "code/src/main/java/edu/nju/workshop/registration/RegistrationService.java",
+    "Line": "59",
+    "At": "throw failure(404, \"该场次当前不可报名\", null, null);",
+    "source": "original",
+    "reason": "误报（过度敏感）：两处均返回 HTTP 404 状态码，仅提供面向用户的区分文案且不泄露未发布场次任何内容，现有测试 RegistrationHttpTest.invalidActionUnknownAndUnpublishedSessionsAndCancellationAreRejected 已明确验收该行为。"
+  }
+}
