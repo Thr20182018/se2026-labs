@@ -34,3 +34,8 @@ SpotBugs 4.8.6 + FindSecBugs 1.13.0: 108 warnings, 0 analysis errors, 14 unresol
 Warning types and instance hashes match eb54dc0. Target resource leaks: 0. Target null dereferences: 0.
 Z3 4.13.4: pagination, weekdayBounds, capacityOversell all unsat. Results match fixes/z3.json.
 Historical 2.1 JSON and raw artifacts: no changes from 48cb165.
+
+GitHub Actions: Workshop CI, push 2aac3da, run 47635715967, job 146038281712, success.
+[INFO] Tests run: 191, Failures: 0, Errors: 0, Skipped: 0
+[INFO] You have 0 Checkstyle violations.
+[INFO] BUILD SUCCESS

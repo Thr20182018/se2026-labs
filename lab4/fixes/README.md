@@ -22,6 +22,12 @@
 
 在修前生产代码上运行这两个测试类，10 项中有 4 项失败，分别复现两个任务中的 P2-1 和 P3-2。整改后重新扫描，SpotBugs 的 108 条告警按类别和实例指纹逐项匹配 `eb54dc0` 的归档，Z3 的三项结果也与该提交一致。
 
+## GitHub Actions 复验
+
+整改提交 `2aac3da` 在 Java 21、MySQL 8.4 上通过 Workshop CI，191 项测试全部通过，失败、错误、跳过均为 0，Checkstyle 0 违规。[运行 47635715967](https://github.com/Thr20182018/se2026-labs/actions/runs/47635715967) · [作业日志](https://github.com/Thr20182018/se2026-labs/actions/runs/47635715967/job/146038281712)
+
+本次证据归档提交另触发同一全量工作流。GitHub 的运行记录包含该次推送的提交 SHA、Run ID、网页链接和最终结论。[归档推送的 CI 记录](https://api.github.com/repos/Thr20182018/se2026-labs/actions/workflows/ci.yml/runs?event=push&branch=task%2Flab4-analysis-test-fix&created=2026-12-06T09%3A58%3A00Z..2026-12-06T10%3A03%3A00Z)
+
 ## 工具结果
 
 | 检查 | 修前 | 修后 |
