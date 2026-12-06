@@ -9,6 +9,6 @@
 | L4-3 | 独立分支 `exp/lab4-injected-bugs` 植入缺陷并完成三工具评估 JSON 与融合对比 | 已完成 | 植入 5 类典型缺陷；完成 `SpotBugs/`、`LLM/`、`Z3/`（+`PMD/`补充）的 TP/FP JSON、`injected-defects.md` 与 `comparison.md` |
 | L4-4 | 接入 JaCoCo，编写子功能单元测试（覆盖率 ≥80% 且用例 ≥10 条）与 6 模块集成测试 | 已完成 | [截止受理单测](test/unit/README.md) 12/12 通过，行 14/14、分支 2/2。[6 模块集成测试](test/integration/README.md) 在 MySQL 8.4.11 实跑 1/1 通过，报名到审计五个阶段均符合预期。生产与测试源码 Checkstyle 0 违规 |
 | L4-5 | 定位并修复至少 3 个真实代码缺陷并补充回归测试 | 未开始 | 修复 >=3 个真实问题，记录 `lab4/fixes/`，`.\mvnw.cmd verify` 全量通过 |
-| L4-6 | （需红线许可）WSL2 安装并运行 AFL++ 模糊测试，收集崩溃用例并复现 | 未开始 | 产出可复现 crash 输入与复现日志，记录到 `lab4/test/fuzz/` |
-| L4-7 | （需红线许可）新增 `.github/workflows/ci.yml` 并推送验证 GitHub Actions | 未开始 | Actions 全绿通过，保留配置注释与截图依据 |
+| L4-6 | WSL2 运行 AFL++ 模糊测试，收集崩溃用例并复现 | 已完成 | 30 秒执行 176,173 次，保存 2 份输入。普通 GCC 构建对两份样本均因重叠时长为负触发 SIGABRT。[样本与复现日志](test/fuzz/README.md) |
+| L4-7 | 新增 GitHub Actions 工作流并推送验证 | 已完成 | 任务分支 push 触发 Workshop CI，167 项测试全部通过，Checkstyle 0 违规。[配置、运行链接、日志摘要与截图](test/ci/README.md) |
 | L4-8 | 同步 `PROGRESS.md` 与实验四提交包打包核对 | 未开始 | 所有交付物结构对齐 `实验4_学号_姓名.zip` 要求 |

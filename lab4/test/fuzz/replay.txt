@@ -1,0 +1,12 @@
+gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+seeds/partial.txt: 5 bytes, sha256=7d6cb158de55ef4e9a4425aaebedec339dda4ed3536ddc1d88229200032bf63c
+[1,5) and [2,6): overlap = 3
+returncode=0
+crashes/id-000000.txt: 4 bytes, sha256=d19828eb64fa5dea8a93056e6dbe118dc2003f81f89a341c19b3f2c478dc6888
+[4,8) and [0,2): overlap = -2
+overlap-gcc: overlap.c:31: main: Assertion `length >= 0' failed.
+returncode=-6
+crashes/id-000001.txt: 4 bytes, sha256=7b0838c2af7e6b1f3fe5a49c32dd459d997a931cee349ca6869f3c17cc838394
+[1,2) and [3,6): overlap = -1
+overlap-gcc: overlap.c:31: main: Assertion `length >= 0' failed.
+returncode=-6
