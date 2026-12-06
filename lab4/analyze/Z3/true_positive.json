@@ -1,0 +1,29 @@
+{
+  "1": {
+    "CWE": "CWE-190",
+    "name": "SignedIntOverflowInPagination",
+    "File": "code/src/main/java/edu/nju/workshop/activity/QueryPage.java",
+    "Line": "13",
+    "At": "return (total + pageSize - 1) / pageSize;",
+    "source": "original",
+    "reason": "Z3 按 Java 有符号 32 位回绕与向零截断语义求解，在 pageSize=8、total∈[0, 2^31-1] 下找到数学反例：total=2147483647 时 pages=-268435455（正确值应为 268435456），违反末页容量约束。"
+  },
+  "2": {
+    "CWE": "CWE-190",
+    "name": "SignedIntOverflowInPageClamp",
+    "File": "code/src/main/java/edu/nju/workshop/activity/ActivityQueryRepository.java",
+    "Line": "51",
+    "At": "int page = Math.min(query.page(), Math.max(1, (total + pageSize - 1) / pageSize));",
+    "source": "original",
+    "reason": "与 QueryPage.pages() 使用完全相同的 32 位整数上取整表达式；在 Z3 构造的反例 total=2147483647、pageSize=8 下该式回绕为 -268435455，导致 Math.max(1, ...) 将任何合法页码错误截断为第 1 页。"
+  },
+  "3": {
+    "CWE": "CWE-193",
+    "name": "OffByOneCapacityOversell",
+    "File": "code/src/main/java/edu/nju/workshop/registration/RegistrationService.java",
+    "Line": "74",
+    "At": "boolean full = repository.registered(sessionId) > session.capacity()",
+    "source": "injected",
+    "reason": "主动植入缺陷 INJ-5：Z3 在合法前置不变量 0 <= registered <= capacity 下自动解析比较运算符 '>' 并构造反例 capacity=0, registered=0 -> afterRegister=1，数学证明存在超卖 1 人违例；原版 '>=' 经 Z3 证明为 unsat（无超卖）。"
+  }
+}

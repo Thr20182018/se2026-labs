@@ -1,0 +1,47 @@
+{
+  "1": {
+    "CWE": "CWE-89",
+    "name": "SQL_INJECTION_SPRING_JDBC",
+    "File": "code/src/main/java/edu/nju/workshop/activity/ActivityQueryRepository.java",
+    "Line": "61",
+    "At": "List<SessionRow> rows = jdbc.query(\"SELECT \" + COLUMNS + \", \" + STATUS + \" AS availability\" + FROM + where + \" ORDER BY \" + ORDER + \" LIMIT ? OFFSET ?\", ActivityQueryRepository::map, args.toArray());",
+    "source": "original",
+    "reason": "误报：FindSecBugs 仅因 SQL 由动态字符串拼接而成即告警，未做跨方法常量/污点精度分析。实际 where(...) 中所有拼接片段均为固定 SQL 模板，全部用户输入均经 ? 占位符与 args 参数化绑定。"
+  },
+  "2": {
+    "CWE": "CWE-374",
+    "name": "EI_EXPOSE_REP2",
+    "File": "code/src/main/java/edu/nju/workshop/activity/ActivityLifecycleRepository.java",
+    "Line": "13",
+    "At": "this.jdbc = jdbc;",
+    "source": "original",
+    "reason": "误报：Spring 构造器依赖注入容器托管的单例 JdbcTemplate，属于框架标准 DI 用法，不能也不应进行防御性拷贝。"
+  },
+  "3": {
+    "CWE": "CWE-352",
+    "name": "SPRING_CSRF_UNRESTRICTED_REQUEST_MAPPING",
+    "File": "code/src/main/java/edu/nju/workshop/identity/AccessDeniedController.java",
+    "Line": "14",
+    "At": "@RequestMapping(\"/access-denied\")",
+    "source": "original",
+    "reason": "误报：该控制器仅用于承载 Spring Security 内部转发的 403 拒绝访问展示页面（需兼容被拦截的 GET/POST 原方法），不修改任何服务端状态，不存在 CSRF 漏洞。"
+  },
+  "4": {
+    "CWE": "CWE-400",
+    "name": "REDOS",
+    "File": "code/src/main/java/edu/nju/workshop/registration/RegistrationRequestFilter.java",
+    "Line": "23",
+    "At": "private static final Pattern TARGET = Pattern.compile(\"/me/sessions/([^/]+)/registrations(?:/[^/]+/cancel)?|/organizer/activities/[^/]+/sessions/([^/]+)/capacity\");",
+    "source": "original",
+    "reason": "误报：正则中仅使用与分隔符 '/' 严格互斥的否定字符类 [^/]+，不存在重叠或嵌套量词，匹配复杂度为严格线性 O(n)，无法构造灾难性回溯输入。"
+  },
+  "5": {
+    "CWE": "CWE-89",
+    "name": "SQL_INJECTION_JDBC",
+    "File": "code/src/main/java/edu/nju/workshop/activity/ActivityManagementRepository.java",
+    "Line": "198",
+    "At": "var statement = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);",
+    "source": "original",
+    "reason": "误报：insert(String sql, Object... values) 为 private 内部辅助方法，调用点（create、addSession）传入的 sql 全部为编译期常量文本块，用户输入均由 statement.setObject 参数化绑定。"
+  }
+}

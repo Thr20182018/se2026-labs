@@ -1,0 +1,23 @@
+{
+  "z3": "4.13.4",
+  "pageSize": 8,
+  "pagination": {
+    "status": "sat",
+    "witness": {
+      "total": 2147483647,
+      "pages": -268435455
+    }
+  },
+  "weekdayBounds": {
+    "status": "unsat"
+  },
+  "capacityOversell": {
+    "status": "sat",
+    "witness": {
+      "capacity": 0,
+      "registered": 0,
+      "afterRegister": 1
+    },
+    "operator": ">"
+  }
+}

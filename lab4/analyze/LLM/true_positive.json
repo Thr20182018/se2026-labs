@@ -1,0 +1,47 @@
+{
+  "1": {
+    "CWE": "CWE-833",
+    "name": "InnoDBGapLockDeadlock",
+    "File": "code/src/main/java/edu/nju/workshop/activity/ActivityManagementService.java",
+    "Line": "30",
+    "At": "this.transaction = new TransactionTemplate(transactions);",
+    "source": "original",
+    "reason": "与项目其他写服务显式配置 ISOLATION_READ_COMMITTED 不同，ActivityManagementService 默认继承 InnoDB REPEATABLE_READ；两名组织者并发为不同新建活动添加首个场次时，find(id, true) 的 sessions FOR UPDATE 会持有相容的 supremum 间隙锁，随后各自 INSERT 申请插入意向锁构成死锁。"
+  },
+  "2": {
+    "CWE": "CWE-755",
+    "name": "BatchJobHeadOfLineBlockingAndMissingAudit",
+    "File": "code/src/main/java/edu/nju/workshop/registration/RegistrationService.java",
+    "Line": "245",
+    "At": "for (long sessionId : repository.dueSessions(now())) {",
+    "source": "original",
+    "reason": "closeDueWaitlists() 与 markEndedAbsent() 按场次 id 升序循环执行，未在单场次粒度做异常隔离；单个场次若因锁超时或异常失败将中断整个批处理循环，且 closeDueWaitlists() 失败回滚时缺失 EXPIRE_WAITLIST 失败审计日志。"
+  },
+  "3": {
+    "CWE": "CWE-476",
+    "name": "UncheckedNullInAdmissionEndAndResize",
+    "File": "code/src/main/java/edu/nju/workshop/registration/RegistrationAdmission.java",
+    "Line": "32",
+    "At": "receipts.remove(receipt.receivedAt());",
+    "source": "original",
+    "reason": "active.compute(...) 回调未对可能为 null 的 receipts 判空（重复调用 end 或未登记凭据即抛 NPE）；同类空指针防御缺失同样存在于 RegistrationService.resize() 的 rawCapacity.strip() 与控制器对 receipt.receivedAt() 的解引用。"
+  },
+  "4": {
+    "CWE": "CWE-89",
+    "name": "SqlInjectionInKeywordLikeQuery",
+    "File": "code/src/main/java/edu/nju/workshop/activity/ActivityQueryRepository.java",
+    "Line": "88",
+    "At": "sql.append(\" AND a.name LIKE '%\").append(query.keyword()).append(\"%'\");",
+    "source": "injected",
+    "reason": "主动植入缺陷 INJ-3：用户可控 keyword 未经参数化占位符和转义直接拼入 SQL WHERE 子句，并带入计数、分页和定位三条查询，可导致绕过可见性过滤或联合注入拖库。"
+  },
+  "5": {
+    "CWE": "CWE-193",
+    "name": "OffByOneCapacityOversell",
+    "File": "code/src/main/java/edu/nju/workshop/registration/RegistrationService.java",
+    "Line": "74",
+    "At": "boolean full = repository.registered(sessionId) > session.capacity()",
+    "source": "injected",
+    "reason": "主动植入缺陷 INJ-5：满额判定将 >= 错写为 >，当已报名人数等于容量时允许超卖 1 人（剩余名额变为 -1），且导致满额后合法候补请求被误拒为 409。"
+  }
+}

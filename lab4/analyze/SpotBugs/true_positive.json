@@ -1,0 +1,47 @@
+{
+  "1": {
+    "CWE": "CWE-476",
+    "name": "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE",
+    "File": "code/src/main/java/edu/nju/workshop/registration/RegistrationRepository.java",
+    "Line": "41",
+    "At": "return jdbc.queryForObject(\"SELECT publication_status FROM activities WHERE id = ?\", String.class, activityId).equals(\"PUBLISHED\");",
+    "source": "original",
+    "reason": "JdbcTemplate.queryForObject 可能返回 null（例如列值为 NULL 或被拦截器返回空），直接调用 .equals(\"PUBLISHED\") 会抛出 NullPointerException，应使用 \"PUBLISHED\".equals(...) 防御。"
+  },
+  "2": {
+    "CWE": "CWE-404",
+    "name": "OBL_UNSATISFIED_OBLIGATION_EXCEPTION_EDGE",
+    "File": "code/src/main/java/edu/nju/workshop/activity/ActivityManagementRepository.java",
+    "Line": "198",
+    "At": "var statement = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);",
+    "source": "original",
+    "reason": "在 PreparedStatementCreator Lambda 中创建 PreparedStatement 后，若后续循环调用 statement.setObject(...) 抛出 SQLException，语句尚未交还给 JdbcTemplate 管理，不会被自动关闭，导致异常路径上的 JDBC 语句资源泄漏。"
+  },
+  "3": {
+    "CWE": "CWE-476",
+    "name": "NP_ALWAYS_NULL",
+    "File": "code/src/main/java/edu/nju/workshop/activity/ActivityQuery.java",
+    "Line": "27",
+    "At": "if (keyword == null && keyword.isEmpty()) {",
+    "source": "injected",
+    "reason": "主动植入缺陷 INJ-1：当 keyword 为 null 时逻辑与运算符继续求值右侧 keyword.isEmpty()，必然触发 NullPointerException。"
+  },
+  "4": {
+    "CWE": "CWE-775",
+    "name": "OS_OPEN_STREAM",
+    "File": "code/src/main/java/edu/nju/workshop/statistics/CsvWriter.java",
+    "Line": "32",
+    "At": "FileOutputStream out = new FileOutputStream(target);",
+    "source": "injected",
+    "reason": "主动植入缺陷 INJ-2：创建 FileOutputStream 写入后未在正常路径或异常路径关闭流，导致操作系统文件句柄泄漏。"
+  },
+  "5": {
+    "CWE": "CWE-597",
+    "name": "ES_COMPARING_STRINGS_WITH_EQ",
+    "File": "code/src/main/java/edu/nju/workshop/activity/Availability.java",
+    "Line": "27",
+    "At": "if (normalized == \"open\") {",
+    "source": "injected",
+    "reason": "主动植入缺陷 INJ-4：使用引用比较运算符 == 而非值比较 .equals() 判断动态输入字符串，HTTP 请求中来自堆上的 \"open\" 匹配恒失败。"
+  }
+}

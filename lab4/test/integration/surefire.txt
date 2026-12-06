@@ -1,0 +1,11 @@
+-------------------------------------------------------------------------------
+Test set: edu.nju.workshop.WaitlistAttendanceJourneyTest
+-------------------------------------------------------------------------------
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.405 s -- in edu.nju.workshop.WaitlistAttendanceJourneyTest
+
+promotedParticipantChecksInAndAppearsInStatisticsAndAudit (system-out)
+admission: first=REGISTERED, waiting=WAITLIST, waitingId=2, occupied=1
+promotion: id=2, status=REGISTERED, occupied=2
+attendance: id=2, status=CHECKED_IN
+statistics: rows=2, StatisticsSummary[registered=2, attended=1, absent=0, remaining=0], id=2, checkedInAt=2026-11-12T14:00
+audit: actions=[CHECK_IN, UPDATE_CAPACITY, PROMOTE_WAITLIST, JOIN_WAITLIST, REGISTER], results=[SUCCESS, SUCCESS, SUCCESS, SUCCESS, SUCCESS]

@@ -52,6 +52,18 @@ public class OperationLogService {
         registrationId, action, "FAILURE", reason, null, null));
   }
 
+  /** 记录系统批处理的失败，将审计异常附在原始事务异常上，供批处理统一报告. */
+  public void batchFailure(Long activityId, long sessionId, Long registrationId, String action,
+      String reason, RuntimeException original) {
+    try {
+      failure(null, activityId, sessionId, registrationId, action, reason);
+    } catch (RuntimeException auditError) {
+      if (auditError != original) {
+        original.addSuppressed(auditError);
+      }
+    }
+  }
+
   private void insert(Long actorId, Long activityId, Long sessionId, Long registrationId,
       String action, String result, String reason, Object before, Object after) {
     repository.insert(BeijingTime.toLocal(clock.now()), actorId, activityId, sessionId,

@@ -1,0 +1,47 @@
+{
+  "1": {
+    "CWE": "CWE-476",
+    "name": "LiteralsFirstInComparisons",
+    "File": "code/src/main/java/edu/nju/workshop/registration/RegistrationRepository.java",
+    "Line": "40",
+    "At": "return jdbc.queryForObject(\"SELECT publication_status FROM activities WHERE id = ?\", String.class, activityId).equals(\"PUBLISHED\");",
+    "source": "original",
+    "reason": "将可能为 null 的查询返回值放在 .equals(...) 左侧，一旦返回 null 即触发 NullPointerException，应改写为 \"PUBLISHED\".equals(...)。"
+  },
+  "2": {
+    "CWE": "CWE-390",
+    "name": "PreserveStackTrace",
+    "File": "code/src/main/java/edu/nju/workshop/activity/ActivityQuery.java",
+    "Line": "41",
+    "At": "throw new IllegalArgumentException(\"日期格式不正确，请使用 YYYY-MM-DD\");",
+    "source": "original",
+    "reason": "捕获 DateTimeParseException ex 后重新抛出 IllegalArgumentException 时未传递 cause 参数 ex，导致原始解析异常堆栈与出错位置丢失，不利于故障排查。"
+  },
+  "3": {
+    "CWE": "CWE-476",
+    "name": "BrokenNullCheck",
+    "File": "code/src/main/java/edu/nju/workshop/activity/ActivityQuery.java",
+    "Line": "27",
+    "At": "if (keyword == null && keyword.isEmpty()) {",
+    "source": "injected",
+    "reason": "主动植入缺陷 INJ-1：空值判断后错误使用 && 短路运算符并直接调用 keyword.isEmpty()，必然抛出 NullPointerException。"
+  },
+  "4": {
+    "CWE": "CWE-404",
+    "name": "CloseResource",
+    "File": "code/src/main/java/edu/nju/workshop/statistics/CsvWriter.java",
+    "Line": "32",
+    "At": "FileOutputStream out = new FileOutputStream(target);",
+    "source": "injected",
+    "reason": "主动植入缺陷 INJ-2：创建的 FileOutputStream 未通过 try-with-resources 或 finally 关闭，存在明确的文件句柄资源泄漏。"
+  },
+  "5": {
+    "CWE": "CWE-597",
+    "name": "UseEqualsToCompareStrings",
+    "File": "code/src/main/java/edu/nju/workshop/activity/Availability.java",
+    "Line": "27",
+    "At": "if (normalized == \"open\") {",
+    "source": "injected",
+    "reason": "主动植入缺陷 INJ-4：使用 == 比较 String 引用而非值相等，导致非字面量来源的 \"open\" 参数校验失败。"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "1": {
+    "CWE": "CWE-362",
+    "name": "UseConcurrentHashMap",
+    "File": "code/src/main/java/edu/nju/workshop/registration/RegistrationRepository.java",
+    "Line": "65",
+    "At": "Map<Long, Registration> result = new HashMap<>();",
+    "source": "original",
+    "reason": "误报：result 是在方法内部创建并仅由当前线程填充返回的局部变量（线程封闭），不存在多线程共享访问，PMD 未做逃逸分析而机械报出并发风险。"
+  },
+  "2": {
+    "CWE": "CWE-362",
+    "name": "UseConcurrentHashMap",
+    "File": "code/src/main/java/edu/nju/workshop/registration/RegistrationAdmission.java",
+    "Line": "15",
+    "At": "private final Map<Long, List<Instant>> active = new HashMap<>();",
+    "source": "original",
+    "reason": "误报：虽然 active 为单例成员字段，但对其执行的所有读写方法（begin、end、hasPendingBefore）均使用 synchronized 互斥保护，不存在无同步并发读写。"
+  },
+  "3": {
+    "CWE": "N/A",
+    "name": "UnusedFormalParameter",
+    "File": "code/src/main/java/edu/nju/workshop/activity/ActivityQueryRepository.java",
+    "Line": "112",
+    "At": "private static SessionRow map(ResultSet rs, int row) throws SQLException {",
+    "source": "original",
+    "reason": "误报：该方法作为方法引用 ActivityQueryRepository::map 传入 JdbcTemplate.query，必须严格匹配 Spring RowMapper<T> 的 (ResultSet, int) 签名，形参 row 不可移除。"
+  },
+  "4": {
+    "CWE": "CWE-401",
+    "name": "AvoidStringBufferField",
+    "File": "code/src/main/java/edu/nju/workshop/statistics/CsvWriter.java",
+    "Line": "7",
+    "At": "private final StringBuilder content = new StringBuilder(\"\\uFEFF\");",
+    "source": "original",
+    "reason": "误报：CsvWriter 在 StatisticsService 单次导出方法内临时实例化，方法返回 byte[] 后对象立即失去引用被 GC 回收，并非常驻对象字段，不存在累积内存泄漏。"
+  },
+  "5": {
+    "CWE": "N/A",
+    "name": "AvoidFieldNameMatchingMethodName",
+    "File": "code/src/main/java/edu/nju/workshop/registration/RegistrationException.java",
+    "Line": "5",
+    "At": "private final int status;",
+    "source": "original",
+    "reason": "误报：类遵循现代 Java record 风格的无 get 前缀只读访问器命名（status() / result()），与字段同名不会引发歧义或运行期错误。"
+  }
+}

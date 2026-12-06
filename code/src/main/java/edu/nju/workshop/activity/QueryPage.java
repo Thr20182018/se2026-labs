@@ -7,9 +7,13 @@ public record QueryPage(List<SessionRow> rows, int total, int page, int pageSize
 
   /** 计算分页总数，空结果仍保留第一页. */
   public int pages() {
+    return pageCount(total, pageSize);
+  }
+
+  static int pageCount(int total, int pageSize) {
     if (total <= 0) {
       return 1;
     }
-    return (total + pageSize - 1) / pageSize;
+    return (total - 1) / pageSize + 1;
   }
 }

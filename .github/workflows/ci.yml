@@ -1,0 +1,49 @@
+name: Workshop CI
+
+# 各分支推送及拉取请求均触发全量验证。
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Maven verify (Java 21, MySQL 8.4)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    services:
+      mysql:
+        image: mysql:8.4
+        # 每次运行新建测试库，测试账号仅能操作此库。口令是容器专用占位值。
+        env:
+          MYSQL_DATABASE: workshop_test
+          MYSQL_USER: workshop_ci
+          MYSQL_PASSWORD: ci-test-only
+          MYSQL_ROOT_PASSWORD: ci-root-only
+        ports:
+          - '127.0.0.1:3306:3306'
+        options: >-
+          --health-cmd="mysqladmin ping --host=127.0.0.1 --silent"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Java 21
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          cache-dependency-path: code/pom.xml
+      # 使用项目 Wrapper 和默认测试集。verify 阶段同时检查生产与测试代码风格。
+      - name: Run all tests and Checkstyle
+        working-directory: code
+        env:
+          TEST_DB_URL: jdbc:mysql://127.0.0.1:3306/workshop_test?connectionTimeZone=Asia/Shanghai
+          TEST_DB_USERNAME: workshop_ci
+          TEST_DB_PASSWORD: ci-test-only
+        run: ./mvnw --batch-mode --no-transfer-progress verify

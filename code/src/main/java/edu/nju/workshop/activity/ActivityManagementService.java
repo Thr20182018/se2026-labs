@@ -9,6 +9,7 @@ import java.util.List;
 import java.util.function.Supplier;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.transaction.TransactionDefinition;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.support.TransactionTemplate;
 
@@ -28,6 +29,8 @@ public class ActivityManagementService {
     this.logs = logs;
     this.clock = clock;
     this.transaction = new TransactionTemplate(transactions);
+    // 父活动行锁串行化同一活动的修改，空场次范围无需加间隙锁。
+    transaction.setIsolationLevel(TransactionDefinition.ISOLATION_READ_COMMITTED);
   }
 
   /** 校验组织者身份后读取其本人活动概要. */
