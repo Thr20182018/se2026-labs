@@ -270,10 +270,11 @@ public class RegistrationService {
           logs.success(null, session.activityId(), sessionId, registration.id(), "EXPIRE_WAITLIST",
               registration.status(), RegistrationStatus.WAITLIST_EXPIRED);
         }
+        registrationId[0] = null;
       });
     } catch (RuntimeException ex) {
-      logs.failure(null, activityId[0], sessionId, registrationId[0], "EXPIRE_WAITLIST",
-          reason(ex));
+      logs.batchFailure(activityId[0], sessionId, registrationId[0], "EXPIRE_WAITLIST",
+          reason(ex), ex);
       throw ex;
     }
   }

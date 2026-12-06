@@ -117,10 +117,11 @@ public class AttendanceService {
               registration, new AttendanceRepository.Entry(registration.id(),
                   RegistrationStatus.ABSENT, registration.checkedInAt()));
         }
+        registrationId[0] = null;
       });
     } catch (RuntimeException ex) {
-      logs.failure(null, activityId[0], sessionId, registrationId[0], "MARK_ABSENT",
-          "操作未完成，事务已回滚");
+      logs.batchFailure(activityId[0], sessionId, registrationId[0], "MARK_ABSENT",
+          "操作未完成，事务已回滚", ex);
       throw ex;
     }
   }

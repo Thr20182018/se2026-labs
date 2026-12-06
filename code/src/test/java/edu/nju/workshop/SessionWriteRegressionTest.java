@@ -1,6 +1,8 @@
 package edu.nju.workshop;
 
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyLong;
@@ -23,6 +25,8 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.test.context.bean.override.mockito.MockitoSpyBean;
+import org.springframework.transaction.support.TransactionSynchronization;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 
 class SessionWriteRegressionTest extends LifecycleTestBase {
   @Autowired
@@ -77,16 +81,9 @@ class SessionWriteRegressionTest extends LifecycleTestBase {
   @CsvSource({"EXPIRE_WAITLIST,WAITLIST,WAITLIST_EXPIRED", "MARK_ABSENT,REGISTERED,ABSENT"})
   void failedSessionRollsBackAndIsAuditedWhileTheNextSessionCommits(
       String action, String initial, String expected) {
-    futureSession(2, 1, 1);
-    registration(10, 1, 1, initial);
-    registration(20, 4, 1, initial);
-    registration(30, 5, 2, initial);
-    clock.setBeijing(END);
+    Runnable job = prepareDeadlineJob(action, initial);
     doThrow(new IllegalStateException("test audit failure")).doCallRealMethod().when(audit)
         .success(isNull(), eq(1L), eq(1L), eq(20L), eq(action), any(), any());
-    Runnable job = "EXPIRE_WAITLIST".equals(action)
-        ? registrations::closeDueWaitlists : attendance::markEndedAbsent;
-
     assertThrows(IllegalStateException.class, job::run);
     assertEquals(initial, state(10));
     assertEquals(initial, state(20));
@@ -102,5 +99,66 @@ class SessionWriteRegressionTest extends LifecycleTestBase {
     assertEquals(expected, state(20));
     assertEquals(3, logs(action, "SUCCESS"));
     assertEquals(1, logs(action, "FAILURE"));
+  }
+
+  @ParameterizedTest
+  @CsvSource({"EXPIRE_WAITLIST,WAITLIST,WAITLIST_EXPIRED", "MARK_ABSENT,REGISTERED,ABSENT"})
+  void failedAuditPreservesOriginalErrorAndNextSessionCommits(
+      String action, String initial, String expected) {
+    Runnable job = prepareDeadlineJob(action, initial);
+    var original = new IllegalStateException("row update audit failed");
+    var auditError = new IllegalStateException("failure audit unavailable");
+    doThrow(original).when(audit)
+        .success(isNull(), eq(1L), eq(1L), eq(20L), eq(action), any(), any());
+    doThrow(auditError).when(audit)
+        .failure(null, 1L, 1L, 20L, action, "操作未完成，事务已回滚");
+
+    var batch = assertThrows(IllegalStateException.class, job::run);
+    var details = batch.getSuppressed();
+    assertEquals(1, details.length);
+    assertEquals("场次 1 处理失败", details[0].getMessage());
+    assertSame(original, details[0].getCause());
+    assertArrayEquals(new Throwable[] {auditError}, original.getSuppressed());
+    assertEquals(initial, state(10));
+    assertEquals(initial, state(20));
+    assertEquals(expected, state(30));
+    assertEquals(1, logs(action, "SUCCESS"));
+    assertEquals(0, logs(action, "FAILURE"));
+  }
+
+  @ParameterizedTest
+  @CsvSource({"EXPIRE_WAITLIST,WAITLIST,WAITLIST_EXPIRED", "MARK_ABSENT,REGISTERED,ABSENT"})
+  void commitFailureIsAuditedAgainstTheSession(String action, String initial, String expected) {
+    Runnable job = prepareDeadlineJob(action, initial);
+    var commitError = new IllegalStateException("commit failed");
+    doAnswer(call -> {
+      TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+        @Override
+        public void beforeCommit(boolean readOnly) {
+          throw commitError;
+        }
+      });
+      return call.callRealMethod();
+    }).when(audit).success(isNull(), eq(1L), eq(1L), eq(20L), eq(action), any(), any());
+
+    var batch = assertThrows(IllegalStateException.class, job::run);
+    assertSame(commitError, batch.getSuppressed()[0].getCause());
+    assertEquals(1, count("SELECT COUNT(*) FROM operation_logs WHERE action = ?"
+        + " AND result = 'FAILURE' AND activity_id = 1 AND session_id = 1"
+        + " AND registration_id IS NULL", action));
+    assertEquals(initial, state(10));
+    assertEquals(initial, state(20));
+    assertEquals(expected, state(30));
+    assertEquals(1, logs(action, "SUCCESS"));
+  }
+
+  private Runnable prepareDeadlineJob(String action, String initial) {
+    futureSession(2, 1, 1);
+    registration(10, 1, 1, initial);
+    registration(20, 4, 1, initial);
+    registration(30, 5, 2, initial);
+    clock.setBeijing(END);
+    return "EXPIRE_WAITLIST".equals(action)
+        ? registrations::closeDueWaitlists : attendance::markEndedAbsent;
   }
 }
