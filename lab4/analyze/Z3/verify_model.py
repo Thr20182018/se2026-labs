@@ -45,6 +45,12 @@ def check(constraints, violation, variables):
 def verify_pagination(activity_dir):
     source = (activity_dir / "QueryPage.java").read_text(encoding="utf-8")
     body = re.search(r"public int pages\(\)\s*\{(.*?)\n  \}", source, re.S)[1].strip()
+    if body == "return pageCount(total, pageSize);":
+        repository = (activity_dir / "ActivityQueryRepository.java").read_text(encoding="utf-8")
+        if "Math.min(query.page(), QueryPage.pageCount(total, pageSize))" not in repository:
+            raise ValueError("query no longer clamps to the modeled page count")
+        body = re.search(r"static int pageCount\(int total, int pageSize\)\s*\{(.*?)\n  \}",
+                         source, re.S)[1].strip()
     match = re.fullmatch(r"if \(total <= 0\)\s*\{\s*return 1;\s*\}\s*return (.*?);", body)
     if match is None:
         raise ValueError("unsupported pagination implementation")

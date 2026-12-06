@@ -5,6 +5,7 @@ import edu.nju.workshop.activity.SessionRow;
 import edu.nju.workshop.audit.OperationLogService;
 import edu.nju.workshop.shared.AppClock;
 import edu.nju.workshop.shared.BeijingTime;
+import edu.nju.workshop.shared.SessionBatch;
 import java.time.Instant;
 import java.time.LocalDateTime;
 import java.util.HashMap;
@@ -164,7 +165,7 @@ public class RegistrationService {
         requireAccepting(session, receivedAt);
         int capacity;
         try {
-          capacity = Integer.parseInt(rawCapacity.strip());
+          capacity = Integer.parseInt(rawCapacity == null ? "" : rawCapacity.strip());
         } catch (NumberFormatException ex) {
           throw failure(400, "名额必须是非负整数", null, session);
         }
@@ -242,11 +243,20 @@ public class RegistrationService {
 
   /** 等待截止前的在途请求完成后，将剩余候补标为候补未成功. */
   public void closeDueWaitlists() {
-    for (long sessionId : repository.dueSessions(now())) {
+    SessionBatch.process(repository.dueSessions(now()), this::closeWaitlist);
+  }
+
+  private void closeWaitlist(long sessionId) {
+    Long[] activityId = {null};
+    Long[] registrationId = {null};
+    try {
       transaction.executeWithoutResult(tx -> {
         var session = repository.lock(sessionId);
-        if (session == null || !"PUBLISHED".equals(session.status())
-            || now().isBefore(session.deadline())) {
+        if (session == null) {
+          return;
+        }
+        activityId[0] = session.activityId();
+        if (!"PUBLISHED".equals(session.status()) || now().isBefore(session.deadline())) {
           return;
         }
         // 只等截止前收到的申请；晚到请求的重试不应延迟候补关闭。
@@ -255,11 +265,16 @@ public class RegistrationService {
           return;
         }
         for (Registration registration : repository.waitlist(sessionId)) {
+          registrationId[0] = registration.id();
           repository.expire(registration.id());
           logs.success(null, session.activityId(), sessionId, registration.id(), "EXPIRE_WAITLIST",
               registration.status(), RegistrationStatus.WAITLIST_EXPIRED);
         }
       });
+    } catch (RuntimeException ex) {
+      logs.failure(null, activityId[0], sessionId, registrationId[0], "EXPIRE_WAITLIST",
+          reason(ex));
+      throw ex;
     }
   }
 

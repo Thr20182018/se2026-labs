@@ -1,16 +1,14 @@
 package edu.nju.workshop.registration;
 
+import edu.nju.workshop.shared.GeneratedKeyInsert;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Statement;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.stereotype.Repository;
 
 /** 保存报名状态，并提供场次锁、人数和候补队列查询. */
@@ -37,8 +35,8 @@ public class RegistrationRepository {
   }
 
   boolean activityPublished(long activityId) {
-    return jdbc.queryForObject("SELECT publication_status FROM activities WHERE id = ?",
-        String.class, activityId).equals("PUBLISHED");
+    return "PUBLISHED".equals(jdbc.queryForObject(
+        "SELECT publication_status FROM activities WHERE id = ?", String.class, activityId));
   }
 
   int registered(long sessionId) {
@@ -114,21 +112,12 @@ public class RegistrationRepository {
         """, Integer.class, session.id()) : null;
     RegistrationStatus status = waitlist
         ? RegistrationStatus.WAITLIST : RegistrationStatus.REGISTERED;
-    GeneratedKeyHolder keys = new GeneratedKeyHolder();
-    jdbc.update(connection -> {
-      var statement = connection.prepareStatement("""
-          INSERT INTO registrations
-            (participant_id, session_id, registered_at, status, waitlist_order)
-          VALUES (?,?,?,?,?)
-          """, Statement.RETURN_GENERATED_KEYS);
-      statement.setLong(1, actorId);
-      statement.setLong(2, session.id());
-      statement.setObject(3, receivedAt.withNano(0));
-      statement.setString(4, status.name());
-      statement.setObject(5, order);
-      return statement;
-    }, keys);
-    return new Registration(Objects.requireNonNull(keys.getKey()).longValue(), status, order);
+    long id = GeneratedKeyInsert.insert(jdbc, """
+        INSERT INTO registrations
+          (participant_id, session_id, registered_at, status, waitlist_order)
+        VALUES (?,?,?,?,?)
+        """, actorId, session.id(), receivedAt.withNano(0), status.name(), order);
+    return new Registration(id, status, order);
   }
 
   List<RegistrationRow> mine(long actorId) {

@@ -97,4 +97,27 @@ class RegistrationAdmissionTest {
     assertEquals(now, next.receivedAt());
     assertTrue(admission.hasPendingBefore(1, DEADLINE));
   }
+
+  @Test
+  void repeatedCompletionCannotReleaseAnotherRequestAtTheSameInstant() {
+    var first = admission.begin(1);
+    final var second = admission.begin(1);
+    admission.end(first);
+    admission.end(first);
+    assertTrue(admission.hasPendingBefore(1, DEADLINE));
+    admission.end(second);
+    admission.end(second);
+    assertFalse(admission.hasPendingBefore(1, DEADLINE));
+  }
+
+  @Test
+  void unregisteredOrMissingReceiptLeavesTheRegisteredRequestInFlight() {
+    final var original = admission.begin(1);
+    admission.end(null);
+    admission.end(new RegistrationAdmission.Receipt(2, now));
+    admission.end(new RegistrationAdmission.Receipt(1, now));
+    assertTrue(admission.hasPendingBefore(1, DEADLINE));
+    admission.end(original);
+    assertFalse(admission.hasPendingBefore(1, DEADLINE));
+  }
 }

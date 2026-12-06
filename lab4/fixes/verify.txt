@@ -1,0 +1,27 @@
+mvnw.cmd -B verify
+MySQL 8.4.11, workshop_test, 127.0.0.1:13307
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.307 s -- in edu.nju.workshop.AccessDeniedAuditHttpTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.675 s -- in edu.nju.workshop.activity.ActivityRepositoryTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 10.27 s -- in edu.nju.workshop.ActivityLifecycleHttpTest
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 12.02 s -- in edu.nju.workshop.ActivityPublishingHttpTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.936 s -- in edu.nju.workshop.ActivityQueryHttpTest
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.751 s -- in edu.nju.workshop.AttendanceLifecycleHttpTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.132 s -- in edu.nju.workshop.AuthHttpTest
+[INFO] Tests run: 26, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 11.18 s -- in edu.nju.workshop.CancellationPromotionHttpTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.607 s -- in edu.nju.workshop.ManagementQueryHttpTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.917 s -- in edu.nju.workshop.PublishedActivityHttpTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.033 s -- in edu.nju.workshop.registration.RegistrationAdmissionTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in edu.nju.workshop.registration.RegistrationRepositoryTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.812 s -- in edu.nju.workshop.RegistrationDeadlineTest
+[INFO] Tests run: 29, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 46.86 s -- in edu.nju.workshop.RegistrationHttpTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.124 s -- in edu.nju.workshop.SchemaAndDemoTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.745 s -- in edu.nju.workshop.SessionWriteRegressionTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.843 s -- in edu.nju.workshop.WaitlistAttendanceJourneyTest
+[INFO] Tests run: 185, Failures: 0, Errors: 0, Skipped: 0
+[INFO] You have 0 Checkstyle violations.
+[INFO] BUILD SUCCESS
+[INFO] Total time:  02:22 min
+[INFO] Finished at: 2026-12-06T17:37:43+08:00
+mysqladmin shutdown: exit 0
+mysqld processes for t1-review-db: 0
+TCP listeners on port 13307: 0

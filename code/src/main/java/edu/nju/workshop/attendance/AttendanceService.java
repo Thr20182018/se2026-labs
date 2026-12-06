@@ -9,6 +9,7 @@ import edu.nju.workshop.audit.OperationLogService;
 import edu.nju.workshop.registration.RegistrationStatus;
 import edu.nju.workshop.shared.AppClock;
 import edu.nju.workshop.shared.BeijingTime;
+import edu.nju.workshop.shared.SessionBatch;
 import java.time.LocalDateTime;
 import java.util.List;
 import org.springframework.stereotype.Service;
@@ -92,9 +93,7 @@ public class AttendanceService {
 
   /** 将已结束场次中仍处于报名成功状态的记录转为缺席. */
   public void markEndedAbsent() {
-    for (long sessionId : repository.endedSessions(now())) {
-      markAbsent(sessionId);
-    }
+    SessionBatch.process(repository.endedSessions(now()), this::markAbsent);
   }
 
   private void markAbsent(long sessionId) {

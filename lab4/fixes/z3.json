@@ -1,0 +1,14 @@
+{
+  "z3": "4.13.4",
+  "pageSize": 8,
+  "pagination": {
+    "status": "unsat"
+  },
+  "weekdayBounds": {
+    "status": "unsat"
+  },
+  "capacityOversell": {
+    "status": "unsat",
+    "operator": ">="
+  }
+}

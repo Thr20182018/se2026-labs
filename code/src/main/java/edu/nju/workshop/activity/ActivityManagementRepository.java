@@ -1,14 +1,12 @@
 package edu.nju.workshop.activity;
 
+import edu.nju.workshop.shared.GeneratedKeyInsert;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Statement;
 import java.time.LocalDateTime;
 import java.util.List;
-import java.util.Objects;
 import java.util.Optional;
 import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.stereotype.Repository;
 
 /** 读写活动、场次和审核申请，并按活动后场次的顺序获取管理锁. */
@@ -121,7 +119,7 @@ public class ActivityManagementRepository {
   }
 
   long create(long actorId, ActivityDraft draft) {
-    return insert("""
+    return GeneratedKeyInsert.insert(jdbc, """
         INSERT INTO activities (name, description, organizer_id, publication_status)
         VALUES (?,?,?,'DRAFT')
         """, draft.name(), draft.description(), actorId);
@@ -133,7 +131,7 @@ public class ActivityManagementRepository {
   }
 
   long addSession(long activityId, ManagedSession session) {
-    return insert("""
+    return GeneratedKeyInsert.insert(jdbc, """
         INSERT INTO sessions (activity_id, start_time, end_time, registration_deadline,
           location, capacity, publication_status)
         VALUES (?,?,?,?,?,?,'DRAFT')
@@ -190,18 +188,6 @@ public class ActivityManagementRepository {
   void setSessionStatus(long id, long sessionId, PublicationStatus status) {
     jdbc.update("UPDATE sessions SET publication_status = ? WHERE id = ? AND activity_id = ?",
         status.name(), sessionId, id);
-  }
-
-  private long insert(String sql, Object... values) {
-    GeneratedKeyHolder keys = new GeneratedKeyHolder();
-    jdbc.update(connection -> {
-      var statement = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
-      for (int i = 0; i < values.length; i++) {
-        statement.setObject(i + 1, values[i]);
-      }
-      return statement;
-    }, keys);
-    return Objects.requireNonNull(keys.getKey()).longValue();
   }
 
   private PublicationStatus revisionStatus(ResultSet rs) throws SQLException {

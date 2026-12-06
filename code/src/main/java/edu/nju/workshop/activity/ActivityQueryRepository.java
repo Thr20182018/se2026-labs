@@ -48,7 +48,7 @@ public class ActivityQueryRepository {
     String where = where(query, now, filters);
     int total = jdbc.queryForObject(
         "SELECT COUNT(*)" + FROM + where, Integer.class, filters.toArray());
-    int page = Math.min(query.page(), Math.max(1, (total + pageSize - 1) / pageSize));
+    int page = Math.min(query.page(), QueryPage.pageCount(total, pageSize));
     if (selected > 0) {
       page = selectedPage(where, filters, now, selected, pageSize, page);
     }
