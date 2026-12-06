@@ -7,7 +7,7 @@
 | L4-1 | 建分支与实验四规范文档（`lab4/PLAN.md`、`lab4/TASKS.md`） | 已完成 | 目录约定、工具选型、JSON 格式与分支规则落盘 |
 | L4-2 | 原项目软件分析：SpotBugs+FindSecBugs、LLM 独立盲审、Z3 形式化验证（+PMD 补充） | 已完成 | 三类核心工具（含 Z3 形式化验证）在原项目上运行并归档 |
 | L4-3 | 独立分支 `exp/lab4-injected-bugs` 植入缺陷并完成三工具评估 JSON 与融合对比 | 已完成 | 植入 5 类典型缺陷；完成 `SpotBugs/`、`LLM/`、`Z3/`（+`PMD/`补充）的 TP/FP JSON、`injected-defects.md` 与 `comparison.md` |
-| L4-4 | 接入 JaCoCo，编写子功能单元测试（覆盖率 ≥80% 且用例 ≥10 条）与 6 模块集成测试 | 进行中 | [截止受理单测](test/unit/README.md) 12/12 通过，行 14/14、分支 2/2。[6 模块集成用例](test/integration/README.md) 已编译，待授权在独立 MySQL 测试库执行。生产与测试源码 Checkstyle 0 违规 |
+| L4-4 | 接入 JaCoCo，编写子功能单元测试（覆盖率 ≥80% 且用例 ≥10 条）与 6 模块集成测试 | 已完成 | [截止受理单测](test/unit/README.md) 12/12 通过，行 14/14、分支 2/2。[6 模块集成测试](test/integration/README.md) 在 MySQL 8.4.11 实跑 1/1 通过，报名到审计五个阶段均符合预期。生产与测试源码 Checkstyle 0 违规 |
 | L4-5 | 定位并修复至少 3 个真实代码缺陷并补充回归测试 | 未开始 | 修复 >=3 个真实问题，记录 `lab4/fixes/`，`.\mvnw.cmd verify` 全量通过 |
 | L4-6 | （需红线许可）WSL2 安装并运行 AFL++ 模糊测试，收集崩溃用例并复现 | 未开始 | 产出可复现 crash 输入与复现日志，记录到 `lab4/test/fuzz/` |
 | L4-7 | （需红线许可）新增 `.github/workflows/ci.yml` 并推送验证 GitHub Actions | 未开始 | Actions 全绿通过，保留配置注释与截图依据 |

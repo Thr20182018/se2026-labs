@@ -13,33 +13,36 @@ import edu.nju.workshop.statistics.StatisticsSummary;
 import java.util.List;
 import java.util.Objects;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.TestReporter;
 
 class WaitlistAttendanceJourneyTest extends LifecycleTestBase {
 
   @Test
-  void promotedParticipantChecksInAndAppearsInStatisticsAndAudit(TestReporter report)
-      throws Exception {
+  void promotedParticipantChecksInAndAppearsInStatisticsAndAudit() throws Exception {
     var first = apply(1, 1, "register", 200);
     var waiting = apply(4, 1, "waitlist", 200);
     final long waitingId = waiting.required("registrationId").longValue();
     assertEquals("REGISTERED", first.required("status").asText());
     assertEquals("WAITLIST", waiting.required("status").asText());
-    assertEquals(1, occupied(1));
-    report.publishEntry("admission", first.get("status") + " / " + waiting.get("status")
-        + ", occupied=" + occupied(1));
+    int initialOccupied = occupied(1);
+    assertEquals(1, initialOccupied);
+    System.out.printf("admission: first=%s, waiting=%s, waitingId=%d, occupied=%d%n",
+        first.get("status").asText(), waiting.get("status").asText(), waitingId, initialOccupied);
 
     var resize = submit(write(2, SCENE + "/capacity").param("capacity", "2"), 200);
     assertEquals("容量已更新，已递补 1 人。", resize.required("message").asText());
-    assertEquals("REGISTERED", state(waitingId));
-    assertEquals(2, occupied(1));
-    report.publishEntry("promotion", state(waitingId) + ", occupied=" + occupied(1));
+    String promotedState = state(waitingId);
+    int resizedOccupied = occupied(1);
+    assertEquals("REGISTERED", promotedState);
+    assertEquals(2, resizedOccupied);
+    System.out.printf("promotion: id=%d, status=%s, occupied=%d%n",
+        waitingId, promotedState, resizedOccupied);
 
     clock.setBeijing(END.minusHours(2));
     var checkIn = submit(write(2, checkInPath(1, waitingId)), 200);
     assertEquals("签到成功", checkIn.required("message").asText());
-    assertEquals("CHECKED_IN", state(waitingId));
-    report.publishEntry("attendance", state(waitingId));
+    String attendedState = state(waitingId);
+    assertEquals("CHECKED_IN", attendedState);
+    System.out.printf("attendance: id=%d, status=%s%n", waitingId, attendedState);
 
     StatisticsPage statistics = pageData("/admin/statistics", StatisticsPage.class);
     assertEquals(2, statistics.total());
@@ -49,8 +52,8 @@ class WaitlistAttendanceJourneyTest extends LifecycleTestBase {
     assertEquals("chen_an", promoted.account());
     assertEquals(RegistrationStatus.CHECKED_IN, promoted.status());
     assertEquals(END.minusHours(2), promoted.checkedInAt());
-    report.publishEntry("statistics", statistics.summary() + ", checkedInAt="
-        + promoted.checkedInAt());
+    System.out.printf("statistics: rows=%d, %s, id=%d, checkedInAt=%s%n",
+        statistics.total(), statistics.summary(), promoted.id(), promoted.checkedInAt());
 
     var audit = pageData("/admin/logs", OperationLogQueryService.Page.class);
     List<OperationLogEntry> rows = audit.rows();
@@ -63,7 +66,8 @@ class WaitlistAttendanceJourneyTest extends LifecycleTestBase {
     for (int index : List.of(0, 2, 3)) {
       assertEquals(waitingId, rows.get(index).registrationId());
     }
-    report.publishEntry("audit", actions.toString());
+    System.out.printf("audit: actions=%s, results=%s%n", actions,
+        rows.stream().map(OperationLogEntry::result).toList());
   }
 
   private <T> T pageData(String path, Class<T> type) throws Exception {
