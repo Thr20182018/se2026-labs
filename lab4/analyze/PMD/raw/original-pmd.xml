@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <pmd xmlns="http://pmd.sourceforge.net/report/2.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://pmd.sourceforge.net/report/2.0.0 https://pmd.github.io/schema/report_2_0_0.xsd" version="7.7.0" timestamp="2026-12-05T18:07:51.964">
-<file name="D:\zmy\3-1\SE\se2026-labs\code\src\main\java\edu\nju\workshop\activity\ActivityException.java">
+<file name=".\code\src\main\java\edu\nju\workshop\activity\ActivityException.java">
 <violation beginline="4" endline="4" begincolumn="8" endcolumn="13" rule="MissingSerialVersionUID" ruleset="Error Prone" package="edu.nju.workshop.activity" class="ActivityException" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_errorprone.html#missingserialversionuid" priority="3">
 Classes implementing Serializable should set a serialVersionUID
 </violation>
@@ -8,12 +8,12 @@ Classes implementing Serializable should set a serialVersionUID
 Field status has the same name as a method
 </violation>
 </file>
-<file name="D:\zmy\3-1\SE\se2026-labs\code\src\main\java\edu\nju\workshop\activity\ActivityLifecycleService.java">
+<file name=".\code\src\main\java\edu\nju\workshop\activity\ActivityLifecycleService.java">
 <violation beginline="112" endline="112" begincolumn="11" endcolumn="13" rule="AvoidInstanceofChecksInCatchClause" ruleset="Error Prone" package="edu.nju.workshop.activity" class="ActivityLifecycleService" method="execute" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_errorprone.html#avoidinstanceofchecksincatchclause" priority="3">
 An instanceof check is being performed on the caught exception.  Create a separate catch clause for this exception type.
 </violation>
 </file>
-<file name="D:\zmy\3-1\SE\se2026-labs\code\src\main\java\edu\nju\workshop\activity\ActivityManagementController.java">
+<file name=".\code\src\main\java\edu\nju\workshop\activity\ActivityManagementController.java">
 <violation beginline="38" endline="38" begincolumn="24" endcolumn="31" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="edu.nju.workshop.activity" class="ActivityManagementController" method="activities" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
 The String literal "draft" appears 4 times in this file; the first occurrence is on line 38
 </violation>
@@ -48,7 +48,7 @@ The String literal "REVISION" appears 4 times in this file; the first occurrence
 Avoid using literals in if statements
 </violation>
 </file>
-<file name="D:\zmy\3-1\SE\se2026-labs\code\src\main\java\edu\nju\workshop\activity\ActivityManagementService.java">
+<file name=".\code\src\main\java\edu\nju\workshop\activity\ActivityManagementService.java">
 <violation beginline="146" endline="146" begincolumn="21" endcolumn="30" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="edu.nju.workshop.activity" class="ActivityManagementService" method="review" variable="action" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
 The String literal "approve" appears 4 times in this file; the first occurrence is on line 146
 </violation>
@@ -62,7 +62,7 @@ Thrown exception does not preserve the stack trace of exception 'ex' on all code
 An instanceof check is being performed on the caught exception.  Create a separate catch clause for this exception type.
 </violation>
 </file>
-<file name="D:\zmy\3-1\SE\se2026-labs\code\src\main\java\edu\nju\workshop\activity\ActivityQuery.java">
+<file name=".\code\src\main\java\edu\nju\workshop\activity\ActivityQuery.java">
 <violation beginline="41" endline="41" begincolumn="13" endcolumn="67" rule="PreserveStackTrace" ruleset="Best Practices" package="edu.nju.workshop.activity" class="ActivityQuery" method="parseDate" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_bestpractices.html#preservestacktrace" priority="3">
 Thrown exception does not preserve the stack trace of exception 'ex' on all code paths
 </violation>
@@ -73,27 +73,27 @@ Avoid using literals in if statements
 Thrown exception does not preserve the stack trace of exception 'ex' on all code paths
 </violation>
 </file>
-<file name="D:\zmy\3-1\SE\se2026-labs\code\src\main\java\edu\nju\workshop\activity\ActivityQueryRepository.java">
+<file name=".\code\src\main\java\edu\nju\workshop\activity\ActivityQueryRepository.java">
 <violation beginline="112" endline="112" begincolumn="51" endcolumn="54" rule="UnusedFormalParameter" ruleset="Best Practices" package="edu.nju.workshop.activity" class="ActivityQueryRepository" method="map" variable="row" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_bestpractices.html#unusedformalparameter" priority="3">
 Avoid unused method parameters such as 'row'.
 </violation>
 </file>
-<file name="D:\zmy\3-1\SE\se2026-labs\code\src\main\java\edu\nju\workshop\activity\PublishedActivityService.java">
+<file name=".\code\src\main\java\edu\nju\workshop\activity\PublishedActivityService.java">
 <violation beginline="58" endline="58" begincolumn="21" endcolumn="30" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="edu.nju.workshop.activity" class="PublishedActivityService" method="reviewRevision" variable="action" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
 The String literal "approve" appears 4 times in this file; the first occurrence is on line 58
 </violation>
 </file>
-<file name="D:\zmy\3-1\SE\se2026-labs\code\src\main\java\edu\nju\workshop\attendance\AttendanceService.java">
+<file name=".\code\src\main\java\edu\nju\workshop\attendance\AttendanceService.java">
 <violation beginline="88" endline="88" begincolumn="11" endcolumn="13" rule="AvoidInstanceofChecksInCatchClause" ruleset="Error Prone" package="edu.nju.workshop.attendance" class="AttendanceService" method="checkIn" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_errorprone.html#avoidinstanceofchecksincatchclause" priority="3">
 An instanceof check is being performed on the caught exception.  Create a separate catch clause for this exception type.
 </violation>
 </file>
-<file name="D:\zmy\3-1\SE\se2026-labs\code\src\main\java\edu\nju\workshop\audit\OperationLogQueryRepository.java">
+<file name=".\code\src\main\java\edu\nju\workshop\audit\OperationLogQueryRepository.java">
 <violation beginline="80" endline="80" begincolumn="51" endcolumn="54" rule="UnusedFormalParameter" ruleset="Best Practices" package="edu.nju.workshop.audit" class="OperationLogQueryRepository" method="map" variable="row" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_bestpractices.html#unusedformalparameter" priority="3">
 Avoid unused method parameters such as 'row'.
 </violation>
 </file>
-<file name="D:\zmy\3-1\SE\se2026-labs\code\src\main\java\edu\nju\workshop\audit\OperationLogQueryService.java">
+<file name=".\code\src\main\java\edu\nju\workshop\audit\OperationLogQueryService.java">
 <violation beginline="34" endline="34" begincolumn="25" endcolumn="26" rule="AvoidLiteralsInIfCondition" ruleset="Error Prone" package="edu.nju.workshop.audit" class="OperationLogQueryService" method="search" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_errorprone.html#avoidliteralsinifcondition" priority="3">
 Avoid using literals in if statements
 </violation>
@@ -101,12 +101,12 @@ Avoid using literals in if statements
 Thrown exception does not preserve the stack trace of exception 'ex' on all code paths
 </violation>
 </file>
-<file name="D:\zmy\3-1\SE\se2026-labs\code\src\main\java\edu\nju\workshop\identity\AccountUser.java">
+<file name=".\code\src\main\java\edu\nju\workshop\identity\AccountUser.java">
 <violation beginline="13" endline="13" begincolumn="8" endcolumn="13" rule="MissingSerialVersionUID" ruleset="Error Prone" package="edu.nju.workshop.identity" class="AccountUser" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_errorprone.html#missingserialversionuid" priority="3">
 Classes implementing Serializable should set a serialVersionUID
 </violation>
 </file>
-<file name="D:\zmy\3-1\SE\se2026-labs\code\src\main\java\edu\nju\workshop\registration\RegistrationAdmission.java">
+<file name=".\code\src\main\java\edu\nju\workshop\registration\RegistrationAdmission.java">
 <violation beginline="15" endline="15" begincolumn="42" endcolumn="66" rule="UseConcurrentHashMap" ruleset="Multithreading" package="edu.nju.workshop.registration" class="RegistrationAdmission" variable="active" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_multithreading.html#useconcurrenthashmap" priority="3">
 If you run in Java5 or newer and have concurrent access, you should use the ConcurrentHashMap implementation
 </violation>
@@ -120,7 +120,7 @@ Use block level locking rather than method level synchronization
 Use block level locking rather than method level synchronization
 </violation>
 </file>
-<file name="D:\zmy\3-1\SE\se2026-labs\code\src\main\java\edu\nju\workshop\registration\RegistrationException.java">
+<file name=".\code\src\main\java\edu\nju\workshop\registration\RegistrationException.java">
 <violation beginline="4" endline="4" begincolumn="8" endcolumn="13" rule="MissingSerialVersionUID" ruleset="Error Prone" package="edu.nju.workshop.registration" class="RegistrationException" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_errorprone.html#missingserialversionuid" priority="3">
 Classes implementing Serializable should set a serialVersionUID
 </violation>
@@ -134,7 +134,7 @@ Field result has the same name as a method
 The field 'result' of serializable class 'edu.nju.workshop.registration.RegistrationException' is of non-serializable type 'edu.nju.workshop.registration.RegistrationResult'.
 </violation>
 </file>
-<file name="D:\zmy\3-1\SE\se2026-labs\code\src\main\java\edu\nju\workshop\registration\RegistrationRepository.java">
+<file name=".\code\src\main\java\edu\nju\workshop\registration\RegistrationRepository.java">
 <violation beginline="40" endline="41" begincolumn="12" endcolumn="54" rule="LiteralsFirstInComparisons" ruleset="Best Practices" package="edu.nju.workshop.registration" class="RegistrationRepository" method="activityPublished" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_bestpractices.html#literalsfirstincomparisons" priority="3">
 Position literals first in String comparisons
 </violation>
@@ -142,12 +142,12 @@ Position literals first in String comparisons
 If you run in Java5 or newer and have concurrent access, you should use the ConcurrentHashMap implementation
 </violation>
 </file>
-<file name="D:\zmy\3-1\SE\se2026-labs\code\src\main\java\edu\nju\workshop\registration\RegistrationRequestFilter.java">
+<file name=".\code\src\main\java\edu\nju\workshop\registration\RegistrationRequestFilter.java">
 <violation beginline="23" endline="23" begincolumn="32" endcolumn="38" rule="AvoidFieldNameMatchingMethodName" ruleset="Error Prone" package="edu.nju.workshop.registration" class="RegistrationRequestFilter" variable="TARGET" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_errorprone.html#avoidfieldnamematchingmethodname" priority="3">
 Field TARGET has the same name as a method
 </violation>
 </file>
-<file name="D:\zmy\3-1\SE\se2026-labs\code\src\main\java\edu\nju\workshop\registration\RegistrationService.java">
+<file name=".\code\src\main\java\edu\nju\workshop\registration\RegistrationService.java">
 <violation beginline="53" endline="53" begincolumn="13" endcolumn="24" rule="AvoidLiteralsInIfCondition" ruleset="Error Prone" package="edu.nju.workshop.registration" class="RegistrationService" method="apply" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_errorprone.html#avoidliteralsinifcondition" priority="3">
 Avoid using literals in if statements
 </violation>
@@ -161,12 +161,12 @@ If you run in Java5 or newer and have concurrent access, you should use the Conc
 Thrown exception does not preserve the stack trace of exception 'ex' on all code paths
 </violation>
 </file>
-<file name="D:\zmy\3-1\SE\se2026-labs\code\src\main\java\edu\nju\workshop\statistics\CsvWriter.java">
+<file name=".\code\src\main\java\edu\nju\workshop\statistics\CsvWriter.java">
 <violation beginline="7" endline="7" begincolumn="17" endcolumn="30" rule="AvoidStringBufferField" ruleset="Best Practices" package="edu.nju.workshop.statistics" class="CsvWriter" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_bestpractices.html#avoidstringbufferfield" priority="3">
 StringBuffers can grow quite a lot, and so may become a source of memory leak (if the owning class has a long life time).
 </violation>
 </file>
-<file name="D:\zmy\3-1\SE\se2026-labs\code\src\main\java\edu\nju\workshop\statistics\StatisticsService.java">
+<file name=".\code\src\main\java\edu\nju\workshop\statistics\StatisticsService.java">
 <violation beginline="35" endline="35" begincolumn="25" endcolumn="26" rule="AvoidLiteralsInIfCondition" ruleset="Error Prone" package="edu.nju.workshop.statistics" class="StatisticsService" method="search" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_errorprone.html#avoidliteralsinifcondition" priority="3">
 Avoid using literals in if statements
 </violation>

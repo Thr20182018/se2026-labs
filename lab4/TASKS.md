@@ -11,4 +11,4 @@
 | L4-5 | 定位并修复至少 3 个真实代码缺陷并补充回归测试 | 已完成 | `eb54dc0` 修复 5 项原版缺陷并新增 18 项回归。审查整改保留批处理原始异常、修正提交阶段审计归因，另增 6 项回归。本地 MySQL 全量 verify 191/191 通过，Checkstyle 0 违规，13307 已正常关闭。[修复与工具复验记录](fixes/README.md) |
 | L4-6 | WSL2 运行 AFL++ 模糊测试，收集崩溃用例并复现 | 已完成 | 30 秒执行 176,173 次，保存 2 份输入。普通 GCC 构建对两份样本均因重叠时长为负触发 SIGABRT。[样本与复现日志](test/fuzz/README.md) |
 | L4-7 | 新增 GitHub Actions 工作流并推送验证 | 已完成 | 初次推送通过 167 项。整改提交 `2aac3da` 的 Workshop CI 通过 191/191 项，Checkstyle 0 违规。[初次运行与截图](test/ci/README.md) · [整改与归档推送的 CI](fixes/README.md#github-actions-复验) |
-| L4-8 | 同步 `PROGRESS.md` 与实验四提交包打包核对 | 未开始 | 所有交付物结构对齐 `实验4_学号_姓名.zip` 要求 |
+| L4-8 | 同步进度文档并提交实验四 PR | 已完成 | 根目录进度和本看板随实验四 PR 提交，已验证本地报告的 Markdown 和 PDF 均由 Git 忽略。待学生审阅并合并 PR、审阅报告底稿，再将定稿的 `实验报告.pdf` 与 `project/`、`analyze/`、`test/` 核对并打包为 `实验4_学号_姓名.zip`。 |
